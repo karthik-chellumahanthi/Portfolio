@@ -11,13 +11,13 @@ A React, TypeScript and Vite portfolio for mobile, full-stack web and AI develop
 
 ## Content
 
-- Edit `src/data.ts` to update links, project details and the Student Notes download milestone.
+- Edit `src/data.ts` to update links, features, technology summaries and the Student Notes download milestone.
 - Replace the PDF in `public/` to update the résumé. All files in this folder are public on deployment.
 - Update education, experience and skills in `src/components/Background.tsx`.
 
 ## Interactive previews
 
-- Student Notes uses sample course material, simulated downloads and working grade calculators.
+- Student Notes includes searchable samples, a simulated offline reader, daily attendance, a 75% attendance calculator, SGPA, CGPA, percentage conversion and a scientific calculator. The preview resets when the dialog closes.
 - CodeMentor AI shows how Python and Java handle division, with a before-and-after comparison for three test cases. The scored quiz uses built-in questions. Both work without a model or API key.
 - Hostel Management System lets visitors submit a sample request, update it as an admin and view a resident notification. Sample fee statements and requests stay separate from the team application.
 - TypeNova runs a 15-second typing test in the browser. It never posts scores to the live site.

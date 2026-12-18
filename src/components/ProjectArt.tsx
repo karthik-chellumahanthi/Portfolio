@@ -1,4 +1,4 @@
-import { Bell, BookOpen, Building2, Check, ChevronRight, CodeXml, GraduationCap, Menu, Sparkles, Users, BedDouble, LayoutDashboard } from 'lucide-react';
+import { Bell, BookOpen, Building2, Check, ChevronRight, CodeXml, GraduationCap, Menu, Users, BedDouble, LayoutDashboard } from 'lucide-react';
 
 export default function ProjectArt({ id }: { id: string }) {
   return (
@@ -38,7 +38,6 @@ export default function ProjectArt({ id }: { id: string }) {
         <div className="resolved"><Check /> Feedback resolved</div>
       </div>}
       {id === 'typenova' && <strong>TN</strong>}
-      {id === 'study' && <Sparkles />}
     </div>
   );
 }

@@ -17,38 +17,53 @@ function ProjectLink({ project }: { project: Project }) {
   </a>;
 }
 
+const previews = { notes: AppSimulator, mentor: MentorPreview, hostel: HostelPreview, typenova: TypingPreview };
+
 function ProjectDialog({ project, close }: { project: Project; close: () => void }) {
   const dialog = useRef<HTMLDialogElement>(null);
-  const hasDemo = project.id === 'mentor' || project.id === 'hostel';
+  const [view, setView] = useState<'demo' | 'features' | 'technology'>(() =>
+    window.matchMedia('(min-width: 850px)').matches ? 'features' : 'demo'
+  );
+  const Preview = previews[project.id];
+  const tech = view === 'technology';
   useEffect(() => {
     const node = dialog.current!;
     node.showModal();
-    return () => node.close();
+    const desktop = window.matchMedia('(min-width: 850px)');
+    const onResize = () => {
+      if (desktop.matches) setView(current => current === 'demo' ? 'features' : current);
+    };
+    desktop.addEventListener('change', onResize);
+    return () => {
+      desktop.removeEventListener('change', onResize);
+      node.close();
+    };
   }, []);
 
   return (
     <dialog ref={dialog} aria-labelledby="project-title" onCancel={close}
-      onClick={e => { if (e.target === dialog.current) close(); }} className={hasDemo ? 'dialog-demo' : project.id === 'notes' ? 'wide' : ''}>
+      onClick={e => { if (e.target === dialog.current) close(); }} className="dialog-demo">
       <div className="modal-inner">
         <div className="modal-top">
           <h2 id="project-title">{project.title}</h2>
           <button aria-label="Close project" onClick={close}><X /></button>
         </div>
-        <div className={'modal-body ' + (project.id === 'notes' ? 'split' : '')}>
-          {project.id === 'typenova' && <Suspense fallback={<p role="status">Opening preview…</p>}><TypingPreview /></Suspense>}
-          {hasDemo && <Suspense fallback={<p role="status">Opening preview…</p>}>
-            {project.id === 'mentor' ? <MentorPreview /> : <HostelPreview />}
-          </Suspense>}
-          <div className="modal-info">
-            {hasDemo && <h3>{project.id === 'mentor' ? 'How it works' : 'My contribution'}</h3>}
-            <div className="tags">{project.stack.map(t => <span key={t}>{t}</span>)}</div>
-            {project.details.map((text, i) => <p key={i}>{text}</p>)}
-            <ProjectLink project={project} />
-            {project.id === 'notes' && <p className="small-note">Try the phone preview with sample courses, simulated downloads and working grade calculators.</p>}
+        <div className="modal-body" data-view={view}>
+          <div className="project-views" role="group" aria-label="Project sections">
+            <button aria-pressed={view === 'demo'} onClick={() => setView('demo')}>Demo</button>
+            <button aria-pressed={view === 'features'} onClick={() => setView('features')}>Features</button>
+            <button aria-pressed={tech} onClick={() => setView('technology')}>Technology</button>
           </div>
-          <Suspense fallback={<p role="status">Opening preview…</p>}>
-            {project.id === 'notes' && <AppSimulator />}
-          </Suspense>
+          <div className="live-preview">
+            <Suspense fallback={<p role="status">Opening preview…</p>}><Preview /></Suspense>
+          </div>
+          <div className="modal-info">
+            {!tech && <p>{project.intro}</p>}
+            <dl>{(tech ? project.technologies : project.features).map(([heading, text]) =>
+              <div key={heading}><dt>{heading}</dt><dd>{text}</dd></div>
+            )}</dl>
+          </div>
+          <div className="project-destination"><ProjectLink project={project} /></div>
         </div>
       </div>
     </dialog>
@@ -86,11 +101,11 @@ export default function ProjectCards() {
     <section id="projects" className="wrap section" aria-labelledby="featured-title">
       <div className="section-heading">
         <h2 id="featured-title">Featured projects<span>.</span></h2>
-        <a className="more" href="#side-projects">Side projects <ArrowDown size={16} /></a>
+        <a className="more" href="#side-projects">Side project <ArrowDown size={16} /></a>
       </div>
       <div className="project-grid">{featuredProjects.map(renderCard)}</div>
       <section id="side-projects" aria-labelledby="side-title">
-        <h2 id="side-title">Side projects<span>.</span></h2>
+        <h2 id="side-title">Side project<span>.</span></h2>
         <div className="project-grid">{sideProjects.map(renderCard)}</div>
       </section>
       {selected && <ProjectDialog project={selected} close={() => setSelected(null)} />}

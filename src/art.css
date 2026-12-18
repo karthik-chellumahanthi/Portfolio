@@ -47,7 +47,6 @@
 .bars i { border-radius:.7cqw .7cqw 0 0; background:#43ad99; flex:1; }
 .resolved { position:absolute; right:-5cqw; bottom:10cqw; padding:2.3cqw; background:white; border-radius:2cqw; box-shadow:0 1cqw 4cqw #001a2c26; font-weight:700; font-size:2.6cqw; }
 .resolved svg { color:#087556; }
-.study,.typenova { width:100%; aspect-ratio:1; border-radius:15px; font-size:24px; }
-.study { background:#f9d3ad; color:#7b351e; }
+.typenova { width:100%; aspect-ratio:1; border-radius:15px; font-size:24px; }
 .typenova { color:white; background:linear-gradient(135deg,#408afc,#750bfa); letter-spacing:-.06em; }
 .typenova strong { font-weight:900; }
