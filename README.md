@@ -1,20 +1,25 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://ai.google.dev/static/site-assets/images/share-ais-513315318.png" />
-</div>
+# Chellumahanthi Karthik · Portfolio
 
-# Run and deploy your AI Studio app
+A React, TypeScript and Vite portfolio for mobile, full-stack web and AI development.
 
-This contains everything you need to run your app locally.
+## Development
 
-View your app in AI Studio: https://ai.studio/apps/639aa939-6bf8-402f-b8d9-4d21cf28be89
+1. Install Node.js and run `npm ci`.
+2. Optionally set `VITE_FORMSPREE_ENDPOINT` in `.env` to enable the contact form. Direct email, phone and social links work without it.
+3. Run `npm run dev` and open the local URL printed by Vite.
+4. Run `npm run lint` and `npm run build` before deploying. The production site is in `dist/`.
 
-## Run Locally
+## Content
 
-**Prerequisites:**  Node.js
+- Edit `src/data.ts` to update links, project details and the Student Notes download milestone.
+- Replace the PDF in `public/` to update the résumé. All files in this folder are public on deployment.
+- Update education, experience and skills in `src/components/Background.tsx`.
 
+## Interactive previews
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+- Student Notes uses sample course material, simulated downloads and working grade calculators.
+- CodeMentor AI shows how Python and Java handle division, with a before-and-after comparison for three test cases. The scored quiz uses built-in questions. Both work without a model or API key.
+- Hostel Management System lets visitors submit a sample request, update it as an admin and view a resident notification. Sample fee statements and requests stay separate from the team application.
+- TypeNova runs a 15-second typing test in the browser. It never posts scores to the live site.
+
+Project covers are illustrations. Edit the preview components in `src/components/` independently of the standalone projects.

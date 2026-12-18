@@ -1,0 +1,60 @@
+.showcase { min-width:0; font-size:14px; line-height:1.55; --accent:#5737a3; }
+.showcase.portal { --accent:#10604f; }
+.demo-row,.demo-tabs,.portal-nav,.demo-row strong,.demo-action,.demo-reset,.role-change,.resident-update { display:flex; align-items:center; gap:8px; }
+.demo-tabs { padding:4px; border-radius:12px; background:#eceae3; margin-bottom:12px; }
+.demo-tabs button { flex:1; border-radius:9px; padding:9px 2px; color:#595953; font-weight:650; }
+.demo-tabs [aria-pressed=true] { background:white; color:var(--accent); box-shadow:0 2px 4px #20262411; }
+.demo-row { justify-content:space-between; flex-wrap:wrap; }
+.showcase h3 { font-size:clamp(18px,2vw,22px); font-weight:740; letter-spacing:-.03em; line-height:1.25; margin:20px 0 12px; }
+.showcase .demo-action,.demo-reset,.role-change { font-weight:700; }
+.showcase .demo-action { padding:10px 14px; border-radius:9px; justify-content:center; }
+.showcase button svg { width:16px; height:16px; }
+.debugger,.portal-pane { padding:clamp(16px,2vw,23px); border-radius:16px; }
+.debugger { background:#181928; color:#fbfaff; }
+.debugger .demo-row strong { color:#cfc3fa; }
+.debugger select { background:#30334b; color:white; border:1px solid #575b75; border-radius:8px; padding:6px 10px; cursor:pointer; }
+.debugger pre { background:#0b0d16; font:13px/1.8 Consolas,monospace; white-space:pre-wrap; overflow-wrap:anywhere; padding:13px; border-radius:10px; margin-bottom:14px; }
+.debugger pre em { color:#bfa5f9; font-style:normal; }
+.debugger mark { color:#a5e9d9; background:transparent; }
+.debugger p,.debugger [role=status] { color:#d0d2e6; }
+.debugger table { text-align:left; width:100%; margin:14px 0 18px; font-variant-numeric:tabular-nums; }
+.debugger tr { border-bottom:1px solid #36394b; }
+.debugger th { color:#bcbdd5; font-weight:500; }
+.debugger td,.debugger th { padding:5px 0; }
+.debugger td svg { width:17px; height:17px; color:#7fe4ba; margin-left:auto; }
+.debugger [aria-label=Failed] { color:#ff938f; }
+.debugger .demo-action { background:#d4cdff; color:#211b3b; }
+.debugger .demo-action:hover { background:#ebe7ff; }
+.portal-pane { border:1px solid #c2e3da; background:#eef8f4; color:#153c34; }
+.portal-pane>.demo-row:first-child { color:#d7fff3; background:#144c42; padding:14px 16px; border-radius:11px; }
+.demo-reset { font-size:13px; }
+.portal-nav { margin-top:14px; border-bottom:1px solid #bad7ce; gap:18px; }
+.portal-nav button { padding:6px 2px; font-weight:650; color:#466760; border-bottom:2px solid transparent; }
+.portal-nav [aria-pressed=true] { color:var(--accent); border-color:currentColor; }
+.portal-pane textarea,.fee-sample,.issue { padding:14px; background:white; border-radius:10px; border:1px solid #c4ddd6; }
+.portal-pane textarea { display:block; resize:vertical; min-height:92px; width:100%; font-size:16px; margin-top:9px; }
+.portal-pane .demo-action { background:var(--accent); color:white; margin-top:14px; }
+.portal-pane .demo-action:hover { background:#084637; }
+.portal-pane .demo-action:disabled { opacity:.6; cursor:default; }
+.portal-pane small { display:block; margin-top:22px; font-size:12px; color:#486760; }
+.portal-pane .issue p { margin-top:10px; overflow-wrap:anywhere; }
+.issue span { font-size:12px; font-weight:650; background:#dcf5ec; padding:4px 8px; border-radius:8px; }
+.role-change,.resident-update { margin-top:14px; color:var(--accent); }
+.role-change:hover,.demo-reset:hover { text-decoration:underline; }
+.resident-update svg { flex-shrink:0; }
+.fee-sample .demo-row { margin:10px 0; }
+.fee-sample details { margin-top:10px; border-top:1px solid #c4ddd6; padding-top:10px; }
+.fee-sample summary { color:var(--accent); font-weight:700; }
+.dialog-demo .modal-info h3 { margin:0 0 16px; font-size:22px; letter-spacing:-.04em; }
+.dialog-demo .modal-info p { font-size:15px; }
+@media(min-width:850px) {
+  dialog.dialog-demo { width:min(976px,94vw); }
+  .dialog-demo .modal-body { grid-template-columns:minmax(0,1.15fr) minmax(0,1fr); gap:5%; align-items:start; }
+  .dialog-demo .modal-info { padding-top:9px; }
+}
+@media(max-width:410px) {
+  .showcase { font-size:13px; }
+  .debugger pre { font-size:12px; padding:10px; }
+  .showcase .demo-action { padding:9px; }
+  .portal-pane>.demo-row:first-child { padding:12px; }
+}

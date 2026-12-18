@@ -1,3 +1,4 @@
+import { calculate } from '../calculator';
 /**
  * @license
  * SPDX-License-Identifier: Apache-2.0
@@ -9,7 +10,8 @@ import {
   ArrowLeft, DownloadCloud, Plus, ToggleLeft, CheckCircle2, Trash2,
   BookOpen, Eye, Clock, Sparkles, Scale, RefreshCw, Layers
 } from 'lucide-react';
-import { JNTUK_DATABASE, PERSONAL_INFO } from '../data';
+import { JNTUK_DATABASE } from '../subjects';
+import { PERSONAL_INFO } from '../data';
 import { Regulation, Semester, Subject, DownloadedItem, HistoryItem } from '../types';
 
 export default function AppSimulator() {
@@ -37,7 +39,7 @@ export default function AppSimulator() {
   // Notifications
   const [showNotifications, setShowNotifications] = useState(false);
   const [notifications] = useState([
-    { id: '1', title: 'Welcome to Student Notes', message: 'All semester study materials are now fully unlocked and synchronized.', date: '27/5/2026' }
+    { id: '1', title: 'Welcome to Student Notes', message: 'Try browsing a subject or calculating your SGPA.', date: '27/5/2026' }
   ]);
 
   // SGPA Calc State
@@ -171,20 +173,7 @@ export default function AppSimulator() {
       }
     } else if (val === '=') {
       try {
-        let san = scientificDisplay
-          .replace(/x/g, '*')
-          .replace(/÷/g, '/')
-          .replace(/π/g, 'Math.PI')
-          .replace(/e/g, 'Math.E')
-          .replace(/sin/g, 'Math.sin')
-          .replace(/cos/g, 'Math.cos')
-          .replace(/tan/g, 'Math.tan')
-          .replace(/sqrt/g, 'Math.sqrt')
-          .replace(/log/g, 'Math.log10')
-          .replace(/ln/g, 'Math.log');
-        
-        // Handle brackets safely
-        const evalRes = eval(san);
+        const evalRes = calculate(scientificDisplay);
         setScientificHistory(scientificDisplay + ' =');
         setScientificDisplay(parseFloat(evalRes.toFixed(6)).toString());
       } catch (err) {
@@ -192,6 +181,7 @@ export default function AppSimulator() {
       }
     } else {
       setScientificDisplay(prev => {
+        if (prev === 'Error') return val;
         if (prev === '0' && !['.', '+', '-', 'x', '÷'].includes(val)) {
           return val;
         }
@@ -201,93 +191,7 @@ export default function AppSimulator() {
   };
 
   return (
-    <section id="simulator" className="py-24 bg-neutral-900 border-t border-neutral-950">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
-        {/* Header Block */}
-        <div className="flex flex-col items-center text-center space-y-4 mb-16">
-          <div className="inline-flex items-center space-x-1.5 text-xs font-mono text-emerald-400 bg-emerald-500/10 px-2.5 py-1 rounded-md">
-            <Smartphone className="w-3.5 h-3.5 animate-bounce" />
-            <span className="uppercase font-semibold tracking-wider">Interactive Live Simulator</span>
-          </div>
-          <h2 className="text-3xl sm:text-4xl font-sans font-bold text-neutral-100 tracking-tight">
-            Explore Student Notes Ecosystem
-          </h2>
-          <p className="text-sm sm:text-base text-neutral-400 max-w-2xl leading-relaxed">
-            Directly interact with Karthik's mobile app layout below. Open semester files, play with the SGPA/CGPA algorithms, and calculate equations using the fully operational Casio Scientific Calculator!
-          </p>
-        </div>
-
-        {/* Outer Grid wrapping emulator and descriptive bullet notes */}
-        <div className="grid grid-cols-1 xl:grid-cols-12 gap-12 items-center">
-          
-          {/* Key Emulator Highlights - Column Span 5 */}
-          <div className="xl:col-span-5 flex flex-col space-y-6">
-            <div className="p-6 bg-neutral-950 border border-neutral-800 rounded-2xl flex flex-col space-y-4">
-              <h3 className="text-lg font-sans font-semibold text-neutral-100 flex items-center space-x-2">
-                <Layers className="w-4 h-4 text-emerald-400" />
-                <span>Emulator Capabilities</span>
-              </h3>
-              <p className="text-xs text-neutral-400 leading-relaxed font-sans">
-                Karthik's real Android application compiles extensive Dart caching layers to accommodate complex university curriculum structure. This emulator is synchronized with real data modules, ensuring fully accessible features.
-              </p>
-
-              <div className="space-y-3 pt-2">
-                <div className="flex items-start space-x-2.5">
-                  <div className="w-5 h-5 rounded bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 font-mono text-2xs flex items-center justify-center font-bold">1</div>
-                  <p className="text-xs text-neutral-300 font-medium font-sans">Curricular Tree Grid</p>
-                </div>
-                <p className="text-paragraph text-neutral-500 text-2xs pl-7 leading-normal">
-                  Toggle Regulations and explore Semesters to choose Machine Learning syllabus books.
-                </p>
-
-                <div className="flex items-start space-x-2.5">
-                  <div className="w-5 h-5 rounded bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 font-mono text-2xs flex items-center justify-center font-bold">2</div>
-                  <p className="text-xs text-neutral-300 font-medium font-sans">Download Queue</p>
-                </div>
-                <p className="text-paragraph text-neutral-500 text-2xs pl-7 leading-normal">
-                  Tap download triggers to instantly populate the in-memory offline Downloads registry.
-                </p>
-
-                <div className="flex items-start space-x-2.5">
-                  <div className="w-5 h-5 rounded bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 font-mono text-2xs flex items-center justify-center font-bold">3</div>
-                  <p className="text-xs text-neutral-300 font-medium font-sans">Academic Calculator Core</p>
-                </div>
-                <p className="text-paragraph text-neutral-500 text-2xs pl-7 leading-normal">
-                  Evaluate custom credits & grades. Compute precise percentages using academic standard ratios.
-                </p>
-
-                <div className="flex items-start space-x-2.5">
-                  <div className="w-5 h-5 rounded bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 font-mono text-2xs flex items-center justify-center font-bold">4</div>
-                  <p className="text-xs text-neutral-300 font-medium font-sans animate-pulse text-emerald-400">Casio fx-991EX Simulator</p>
-                </div>
-                <p className="text-paragraph text-neutral-500 text-2xs pl-7 leading-normal">
-                  A high-fidelity implementation supporting standard functions: <code>sin</code>, <code>cos</code>, <code>tan</code>, <code>sqrt</code>, and floating math variables.
-                </p>
-              </div>
-            </div>
-
-            {/* Quick Stats of the R2 Storage */}
-            <div className="p-5 border border-dashed border-neutral-800 rounded-2xl flex items-center justify-between bg-neutral-950/20">
-              <div className="flex items-center space-x-3">
-                <div className="w-10 h-10 rounded-xl bg-teal-500/10 border border-teal-500/20 flex items-center justify-center text-teal-400">
-                  <BookOpen className="w-5 h-5 animate-pulse" />
-                </div>
-                <div>
-                  <h4 className="text-xs font-mono text-neutral-500 uppercase tracking-widest leading-tight">Database Cache Status</h4>
-                  <p className="text-sm font-semibold text-neutral-200 mt-1">Cloudflare R2 Bucket Online</p>
-                </div>
-              </div>
-              <span className="text-[10px] font-mono font-bold bg-teal-400/10 text-teal-300 px-2 py-0.5 border border-teal-400/20 rounded">
-                162 PDFs Connected
-              </span>
-            </div>
-          </div>
-
-          {/* Interactive Mobile Device Frame Mockup - Column Span 7 */}
-          <div className="xl:col-span-7 flex justify-center items-center">
-            
-            {/* Outer Smartphone Frame */}
+    <div className="app-preview">
             <div id="device-frame" className="relative w-full max-w-[370px] h-[750px] rounded-[50px] border-[12px] border-neutral-800 bg-neutral-950 shadow-2xl shadow-black/80 overflow-hidden flex flex-col font-sans ring-4 ring-neutral-900 ring-offset-2 ring-offset-black">
               
               {/* Camera Notch Container */}
@@ -301,7 +205,7 @@ export default function AppSimulator() {
                 
                 {/* Simulated Android Status Bar */}
                 <div className="h-8 pl-6 pr-6 bg-neutral-900 flex items-center justify-between text-neutral-300 font-sans text-[10px] sm:text-[11px] font-medium z-30 shrink-0 select-none">
-                  <span>10:55 AM | 6.2KB/s</span>
+                  <span>10:55</span>
                   <div className="flex items-center space-x-2">
                     <span className="font-mono">VoLTE</span>
                     <span className="px-1 bg-emerald-500 text-neutral-950 rounded-[3px] text-[8px] font-bold">LTE</span>
@@ -320,7 +224,7 @@ export default function AppSimulator() {
                     {/* Header bar */}
                     <div className="h-14 px-4 bg-white border-b border-neutral-100 flex items-center justify-between shrink-0 shadow-sm shadow-neutral-100/50">
                       <div className="flex items-center space-x-2.5">
-                        <button className="text-neutral-500">
+                        <button aria-label="More options" onClick={() => setActiveTab('more')} className="text-neutral-500">
                           <Menu className="w-5 h-5 text-neutral-800" />
                         </button>
                         <BookOpen className="w-4 h-4 text-neutral-800" />
@@ -334,7 +238,7 @@ export default function AppSimulator() {
 
                       {/* Notification Bell Badge Trigger */}
                       <button
-                        onClick={() => setShowNotifications(!showNotifications)}
+                        aria-label="Notifications" onClick={() => setShowNotifications(!showNotifications)}
                         className="relative p-1.5 rounded-full hover:bg-neutral-100"
                       >
                         <Bell className="w-5 h-5 text-neutral-700" />
@@ -1145,11 +1049,6 @@ export default function AppSimulator() {
               </div>
             </div>
 
-          </div>
-
-        </div>
-
-      </div>
-    </section>
+    </div>
   );
 }
