@@ -6,7 +6,7 @@ export const PERSONAL_INFO = {
   location: 'Andhra Pradesh, India',
   github: 'https://github.com/karthik-chellumahanthi',
   linkedin: 'https://linkedin.com/in/chellumahanthi-karthik-0a290b292',
-  resume: '/chellumahanthi-karthik-resume.pdf',
+  resume: '/chellumahanthi-karthik-resume.pdf?v=cebc8c97',
 };
 
 export const notesDownloads = '50+';

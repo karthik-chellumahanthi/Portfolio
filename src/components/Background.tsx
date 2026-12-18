@@ -26,7 +26,7 @@ export default function Background() {
             </div>
             <p>I’m {me.fullName}, a final-year B.Tech student in Computer Science and Engineering at Kakinada Institute of Engineering and Technology. I specialise in AI and Data Science and expect to graduate in 2027.</p>
             <p>I enjoy working across the stack. I’ve shipped an Android app, built a coding tutor that runs on a laptop and worked with a team on a hostel portal that connects residents with administrators.</p>
-            <a className="source-link" href={me.resume} download><ArrowDownToLine size={18} /> Download resume</a>
+            <a className="source-link" href={me.resume} download="Karthik_Chellumahanthi_Resume.pdf"><ArrowDownToLine size={18} /> Download resume</a>
           </section>
           <section id="experience">
             <h2>Experience<span>.</span></h2>
