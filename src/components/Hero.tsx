@@ -16,7 +16,7 @@ export default function Hero() {
     <section id="home" className="hero">
       <div className="wrap">
         <div className="hero-content">
-          <div className="availability"><i />Open to internships</div>
+          <div className="availability"><i />Open to internships and full-time roles</div>
           <h1>Hi, I’m <span>Karthik.</span></h1>
           <p className="role">
             <span>Software Developer</span> <span className="role-join">&amp;</span>{' '}

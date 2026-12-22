@@ -180,12 +180,17 @@ footer .btn { white-space:nowrap; }
 }
 @media(max-width:800px) {
   :root { --header:68px; }
+  .header-row { reading-flow:flex-visual; }
+  .header-navigation { order:1; }
   .brand { font-size:22px; }
   .brand img { width:30px; margin-right:7px; }
   .header-row .btn { margin-left:auto; font-size:14px; min-height:38px; padding:0 15px; gap:6px; }
   .menu-toggle { display:block; margin-left:14px; padding:8px 0 8px 6px; }
   nav { display:none; }
-  nav.expanded { position:absolute; inset:100% 0 auto; display:grid; background:var(--paper); box-shadow:0 12px 16px #0001; padding:16px 6%; }
+  nav.expanded {
+    position:absolute; inset:100% 0 auto; display:grid; max-height:calc(100dvh - var(--header) - 1px); overflow-y:auto;
+    background:var(--paper); box-shadow:0 12px 16px #0001; padding:16px 6%;
+  }
   .header-row nav.expanded { gap:0; }
   nav a[aria-current]:after { display:none; }
   .background { grid-template-columns:1fr; gap:45px; }
